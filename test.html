@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>実践型AIトレーニング - 仕事にすぐに応用</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CÀI ĐẶT CHUNG --- */
+        :root {
+            --color-primary: #00A9FF;
+            --color-secondary: #FF6B6B;
+            --color-dark-bg: #0d1117;
+            --color-dark-card: #161b22;
+            --color-light-bg: #f9f9f9;
+            --color-text-light: #ffffff;
+            --color-text-dark: #222222;
+            --color-text-muted: #adb5bd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Sử dụng font tiếng Nhật Noto Sans JP */
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--color-light-bg);
+            color: var(--color-text-dark);
+            line-height: 1.7; /* Tăng line-height cho tiếng Nhật dễ đọc hơn */
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 20px;
+            line-height: 1.4; /* Điều chỉnh cho tiếng Nhật */
+            font-weight: 700;
+        }
+
+        h1 { font-size: 3.2rem; font-weight: 900; } /* Hơi nhỏ hơn 1 chút cho font JP */
+        h2 { font-size: 2.2rem; text-align: center; }
+        h3 { font-size: 1.4rem; }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .cta-primary {
+            background-color: var(--color-primary);
+            color: white;
+        }
+        .cta-primary:hover {
+            background-color: #0088cc;
+            transform: translateY(-3px);
+        }
+        
+        .cta-secondary {
+            background-color: transparent;
+            color: var(--color-text-light);
+            border: 2px solid var(--color-text-light);
+            margin-left: 15px;
+        }
+        .cta-secondary:hover {
+            background-color: var(--color-text-light);
+            color: var(--color-dark-bg);
+            transform: translateY(-3px);
+        }
+        
+        /* --- NAV/HEADER --- */
+        .navbar {
+            background-color: var(--color-dark-bg);
+            color: var(--color-text-light);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--color-primary);
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+        .nav-links li {
+            margin-left: 25px;
+        }
+        .nav-links a {
+            color: var(--color-text-light);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background-color: var(--color-dark-bg);
+            background-image: linear-gradient(140deg, #1d2b64 0%, #0d1117 60%);
+            color: var(--color-text-light);
+            padding: 100px 0;
+            text-align: center;
+        }
+        .hero h1 {
+            color: var(--color-primary);
+        }
+        .hero h2 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+            color: var(--color-text-muted);
+        }
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* --- PAIN POINTS (VẤN ĐỀ) --- */
+        .pain-points {
+            background-color: var(--color-light-bg);
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .card .icon {
+            font-size: 2.5rem;
+            color: var(--color-secondary);
+            margin-bottom: 15px;
+        }
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+        
+        /* --- SOLUTIONS (LỢI ÍCH) --- */
+        .solutions {
+            background-color: var(--color-dark-card);
+            color: var(--color-text-light);
+        }
+        .solutions h2 {
+            color: var(--color-text-light);
+        }
+        .solutions .card {
+            background-color: #2a313b;
+            color: var(--color-text-light);
+        }
+        .solutions .card .icon {
+            color: var(--color-primary);
+        }
+
+        /* --- MODULES (LỘ TRÌNH) --- */
+        .modules {
+            background-color: var(--color-light-bg);
+        }
+        .module-item {
+            background-color: #ffffff;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .module-item .module-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--color-primary);
+            margin-right: 30px;
+        }
+        .module-item h3 {
+            margin-bottom: 5px;
+        }
+        .module-item p {
+            color: #555;
+        }
+
+        /* --- CTA FORM (FORM ĐĂNG KÝ) --- */
+        .cta-form {
+            background-color: var(--color-dark-bg);
+            background-image: linear-gradient(140deg, #1d2b64 0%, #3a1c71 100%);
+            color: var(--color-text-light);
+        }
+        .cta-form .container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        .cta-details {
+            flex: 1;
+        }
+        .cta-details h2 {
+            text-align: left;
+            color: var(--color-text-light);
+        }
+        .offer {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin: 20px 0;
+        }
+        .form-container {
+            flex: 1;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .form-container h3 {
+            color: var(--color-text-dark);
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .form-container .cta-button {
+            width: 100%;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* --- FAQ (HỎI ĐÁP) --- */
+        .faq {
+            background-color: var(--color-light-bg);
+        }
+        .faq-item details {
+            background-color: #ffffff;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .faq-item summary {
+            padding: 25px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            cursor: pointer;
+            list-style: none; /* Ẩn icon mặc định */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-item summary::after {
+            content: '+'; /* Icon tùy chỉnh */
+            font-size: 1.5rem;
+            color: var(--color-primary);
+        }
+        .faq-item details[open] summary::after {
+            content: '–';
+        }
+        .faq-item .faq-content {
+            padding: 0 25px 25px 25px;
+            color: #555;
+            border-top: 1px solid #eee;
+            margin-top: -10px; /* Căn chỉnh cho đẹp */
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--color-dark-bg);
+            color: var(--color-text-muted);
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 20px;
+        }
+        
+        /* --- RESPONSIVE (THIẾT KẾ ĐÁP ỨNG) --- */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2rem; }
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar .container {
+                flex-direction: column;
+            }
+            .nav-links {
+                margin-top: 15px;
+            }
+            .nav-links li {
+                margin: 0 10px;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-form .container {
+                flex-direction: column;
+            }
+            .cta-details {
+                text-align: center;
+            }
+            .cta-details h2 {
+                text-align: center;
+            }
+            .form-container {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 { font-size: 2.2rem; }
+            .hero h2 { font-size: 1.4rem; }
+            .cta-button {
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+            }
+            .cta-secondary {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">実践AI</div>
+            <ul class="nav-links">
+                <li><a href="#solutions">メリット</a></li>
+                <li><a href="#modules">カリキュラム</a></li>
+                <li><a href="#faq">よくある質問</a></li>
+                <li><a href="#cta">お申込み</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>もう「理論だけ」の学習はやめよう！</h1>
+            <h2>AI知識を「競争力」に変える</h2>
+            <p>
+                100%プロジェクト実践型の研修。AIを活用した業務効率化、自動化、そして日々の課題解決をマスターするための講座です。
+            </p>
+            <a href="#cta" class="cta-button cta-primary">無料相談に申し込む</a>
+            <a href="#modules" class="cta-button cta-secondary">カリキュラムを見る</a>
+        </div>
+    </section>
+
+    <section class="pain-points" id="pain-points">
+        <div class="container">
+            <h2>AIの可能性、無駄にしていませんか？</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="icon">❌</div>
+                    <h3>どこから手をつければ？</h3>
+                    <p>AIが話題だが、自分の仕事にどう活かせばいいか分からない。</p>
+                </div>
+                <div class="card">
+                    <div class="icon">❌</div>
+                    <h3>学んでも作れない</h3>
+                    <p>講座は受けたが、いざ自分でプロジェクトを作ろうとすると手が止まる。</p>
+                </div>
+                <div class="card">
+                    <div class="icon">❌</div>
+                    <h3>取り残される不安</h3>
+                    <p>AIを使う同僚に、自分の仕事が奪われるのではないかと不安に感じる。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="solutions" id="solutions">
+        <div class="container">
+            <h2>「知っている」ためでなく、「使える」ためのAI学習</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="icon">🧠</div>
+                    <h3>実践的思考</h3>
+                    <p>課題を特定し、適切なAIツールで解決する「思考プロセス」を学びます。</p>
+                </div>
+                <div class="card">
+                    <div class="icon">🚀</div>
+                    <h3>生産性10倍</h3>
+                    <p>プロンプト技術と自動化を習得し、日々の業務を圧倒的にスピードアップさせます。</p>
+                </div>
+                <div class="card">
+                    <div class="icon">📂</div>
+                    <h3>ポートフォリオ構築</h3>
+                    <p>3つ以上の実践的プロジェクトを完成させ、採用担当者に能力を証明できます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="modules" id="modules">
+        <div class="container">
+            <h2>AI応用「ゼロから実践」までのロードマップ</h2>
+            
+            <div class="module-item">
+                <div class="module-number">01</div>
+                <div class="module-content">
+                    <h3>AI応用の基礎</h3>
+                    <p>適切なAIツールの選定（ChatGPT、Midjourney、自動化）と思考法。</p>
+                </div>
+            </div>
+            
+            <div class="module-item">
+                <div class="module-number">02</div>
+                <div class="module-content">
+                    <h3>ChatGPTとプロンプトの習得</h3>
+                    <p>マーケティング、クリエイティブ、分析のための専門的な指示作成技術。</p>
+                </div>
+            </div>
+            
+            <div class="module-item">
+                <div class="module-number">03</div>
+                <div class="module-content">
+                    <h3>業務自動化 (AI Automation)</h3>
+                    <p>Email、Googleシート、CRMをZapier/Makeで連携し、手作業を排除。</p>
+                </div>
+            </div>
+
+            <div class="module-item">
+                <div class="module-number">04</div>
+                <div class="module-content">
+                    <h3>実践的な卒業プロジェクト</h3>
+                    <p>あなたの会社の実際の問題を選び、AIで解決（講師がサポート）。</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="cta-form" id="cta">
+        <div class="container">
+            <div class="cta-details">
+                <h2>未来に置いていかれないために！</h2>
+                <p>AIを使える人が、使えない人に取って代わる時代です。今、この10年で最も重要なスキルに投資しましょう。</p>
+                <div class="offer">受講料 30% OFF</div>
+                <p>先着 <strong>20名様</strong> 限定「早期割引」！</p>
+            </div>
+            <div class="form-container">
+                <h3>今すぐ無料相談に登録</h3>
+                <form>
+                    <div class="form-group">
+                        <input type="text" placeholder="お名前" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="メールアドレス" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="電話番号" required>
+                    </div>
+                    <button type="submit" class="cta-button cta-primary">今すぐ送信</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2>よくあるご質問</h2>
+            <div class="faq-item">
+                <details>
+                    <summary>プログラミングを知りませんが、学べますか？</summary>
+                    <div class="faq-content">
+                        <p>はい、もちろんです！この講座は「ノーコード/ローコード」のAI応用が中心です。誰でも学んで実践できます。</p>
+                    </div>
+                </details>
+            </div>
+            <div class="faq-item">
+                <details>
+                    <summary>卒業後のサポートはありますか？</summary>
+                    <div class="faq-content">
+                        <p>はい。卒業生限定のコミュニティ（Zalo/Discord）に参加でき、講師やOBが継続的にサポートし、最新のAIツール情報を更新します。</p>
+                    </div>
+                </details>
+            </div>
+            <div class="faq-item">
+                <details>
+                    <summary>オンラインですか？オフラインですか？</summary>
+                    <div class="faq-content">
+                        <p>どちらの形式も提供しています。Zoomでの対話型オンライン学習（録画視聴可）、または[あなたの場所]でのオフライン学習が選べます。</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 実践AI. 全著作権所有.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
